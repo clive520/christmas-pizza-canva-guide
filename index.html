@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🍕 Christmas Pizza Party｜Canva 影片剪輯圖文教學</title>
+  <style>
+    :root {
+      --red: #c9302c;
+      --red-dark: #9e1f1c;
+      --green: #1e6b43;
+      --green-light: #e8f5ee;
+      --gold: #f5b935;
+      --gold-light: #fff8e6;
+      --cream: #fffdf8;
+      --ink: #222933;
+      --muted: #5a6575;
+      --border: #e5e0d5;
+      --shadow: 0 10px 28px rgba(34, 41, 51, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--red) 0%, #a71d2a 55%, var(--green) 100%);
+      color: #fff;
+      padding: 44px 20px 36px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 3.6vw, 2.7rem);
+      line-height: 1.25;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    .hero p {
+      margin: 0 auto 24px;
+      max-width: 680px;
+      font-size: 1.08rem;
+      opacity: 0.95;
+    }
+
+    /* Mode Switcher */
+    .tab-bar {
+      display: inline-flex;
+      background: rgba(0,0,0,0.22);
+      padding: 6px;
+      border-radius: 999px;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: #fff;
+      padding: 11px 24px;
+      border-radius: 999px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      background: var(--gold);
+      color: #2c1e00;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .tab-btn:hover:not(.active) {
+      background: rgba(255,255,255,0.14);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Quick Nav Pills */
+    .step-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+      justify-content: center;
+    }
+    .step-nav a {
+      text-decoration: none;
+      background: #fff;
+      color: var(--ink);
+      border: 2px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: 0.15s;
+    }
+    .step-nav a:hover {
+      border-color: var(--red);
+      color: var(--red);
+      transform: translateY(-1px);
+    }
+
+    /* Cards */
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      margin-bottom: 26px;
+    }
+    .lesson-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-light);
+      color: var(--green);
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+    .lesson-banner.l2 {
+      background: var(--gold-light);
+      color: #8a5a00;
+    }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .step-grid { grid-template-columns: 1fr; }
+    }
+
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 12px;
+      font-size: 1.4rem;
+      color: var(--red-dark);
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--red);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    ol.steps-list {
+      margin: 0;
+      padding-left: 22px;
+      font-size: 1.05rem;
+    }
+    ol.steps-list li {
+      margin-bottom: 10px;
+    }
+    .kbd {
+      display: inline-block;
+      background: #f1f3f5;
+      border: 1px solid #ced4da;
+      border-bottom-width: 3px;
+      border-radius: 6px;
+      padding: 1px 8px;
+      font-family: Consolas, monospace;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .tip-box {
+      margin-top: 14px;
+      background: var(--gold-light);
+      border-left: 5px solid var(--gold);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+    }
+
+    .slide-img-wrap {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      cursor: zoom-in;
+      background: #f8f8f8;
+    }
+    .slide-img-wrap img {
+      width: 100%;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .slide-img-wrap:hover img {
+      transform: scale(1.02);
+    }
+    .zoom-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      background: rgba(0,0,0,0.68);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Story Photo Strip */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .story-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      text-align: center;
+    }
+    .story-item img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      display: block;
+    }
+    .story-item span {
+      display: block;
+      padding: 7px 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Copyable Bilingual Captions */
+    .caption-bank {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .cap-card {
+      background: #f9fafb;
+      border: 1px solid #dfe3e8;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .cap-text strong { display: block; font-size: 0.98rem; color: var(--red-dark); }
+    .cap-text small { color: var(--muted); font-size: 0.88rem; }
+    .copy-btn {
+      border: none;
+      background: var(--green);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+    .copy-btn:hover { opacity: 0.9; }
+
+    /* Interactive Checklist */
+    .progress-wrap {
+      background: #eee;
+      border-radius: 999px;
+      height: 18px;
+      overflow: hidden;
+      margin: 12px 0 18px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--green));
+      transition: width 0.3s ease;
+    }
+    .check-list {
+      display: grid;
+      gap: 10px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1.04rem;
+      transition: 0.15s;
+      background: #fff;
+    }
+    .check-item:hover { border-color: var(--green); }
+    .check-item.checked {
+      background: var(--green-light);
+      border-color: var(--green);
+    }
+    .check-item input {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+    .celebrate {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fff3cd, #d4edda);
+      border: 2px solid var(--green);
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--green);
+    }
+
+    /* Teacher Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.96rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--green);
+      color: #fff;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #fafaf7; }
+
+    .print-btn {
+      float: right;
+      border: 2px solid var(--green);
+      background: #fff;
+      color: var(--green);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .print-btn:hover { background: var(--green); color: #fff; }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.86);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media print {
+      .hero, .step-nav, .print-btn, .zoom-hint, .copy-btn { display: none !important; }
+      .panel { display: block !important; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-badge">🎄 國小英語課活動 × Canva 網頁版剪輯教學</div>
+  <h1>🍕 Christmas Pizza Party！影片剪輯圖文攻略</h1>
+  <p>兩節課（80 分鐘）帶你從零開始，把英語課做聖誕披薩的照片與影片，變成一支超精彩的雙語回憶影片！</p>
+  <div class="tab-bar" role="tablist">
+    <button class="tab-btn active" onclick="switchTab('student', this)">👦 學生操作指南（看這裡！）</button>
+    <button class="tab-btn" onclick="switchTab('teacher', this)">👩‍🏫 教師教案與 80 分鐘流程</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ==================== 學生操作指南 ==================== -->
+  <section id="panel-student" class="panel active">
+
+    <nav class="step-nav">
+      <a href="#overview">🎬 影片架構</a>
+      <a href="#step1">1️⃣ 開啟專案</a>
+      <a href="#step2">2️⃣ 上傳素材</a>
+      <a href="#step3">3️⃣ 排好順序</a>
+      <a href="#step4">4️⃣ 剪短影片</a>
+      <a href="#step5">5️⃣ 轉場與字幕</a>
+      <a href="#step6">6️⃣ 配樂與匯出</a>
+      <a href="#checklist">✅ 自我檢核表</a>
+    </nav>
+
+    <!-- 總覽卡片 -->
+    <div id="overview" class="card">
+      <div class="step-grid">
+        <div>
+          <h2 class="step-title"><span class="step-num">🎬</span>今天的超級任務</h2>
+          <p>把我們英語課做 <strong>Christmas Pizza</strong> 的照片和影片，用 Canva 剪成一支 <strong>30～90 秒</strong> 的橫式（16:9）精彩影片！</p>
+          <p>一支好看的活動影片有四個段落：</p>
+          <ol class="steps-list">
+            <li><strong>開場標題卡</strong>：<code>Christmas Pizza Party!</code></li>
+            <li><strong>暖身與驚喜</strong>：寫黑板感恩、收到聖誕老人來信</li>
+            <li><strong>動手做披薩</strong>：備料、揉麵團、放上滿滿配料</li>
+            <li><strong>快樂合照結尾</strong>：美味披薩與全班歡呼大合照</li>
+          </ol>
+          <div class="tip-box">
+            🆘 <strong>救命快捷鍵</strong>：如果不小心刪錯東西，立刻按 <span class="kbd">Ctrl</span> + <span class="kbd">Z</span> 就能回到上一步！
+          </div>
+        </div>
+        <div class="slide-img-wrap" onclick="openLightbox('images/canva_slide_03.png')">
+          <img src="images/canva_slide_03.png" alt="Canva 示範影片四個段落總覽" />
+          <span class="zoom-hint">🔍 點圖片放大</span>
+        </div>
+      </div>
+
+      <h3 style="margin: 22px 0 8px;">📸 英語課活動故事順序參考（我們要剪的素材！）</h3>
+      <div class="story-grid">
+        <div class="story-item"><img src="images/photo_01_warmup.jpg" alt="暖身活動" /><span>① 課堂暖身</span></div>
+        <div class="story-item"><img src="images/photo_02_ingredients.jpg" alt="準備食材" /><span>② 準備披薩食材</span></div>
+        <div class="story-item"><img src="images/photo_03_toppings.jpg" alt="滿滿配料" /><span>③ 放上豐富配料</span></div>
+        <div class="story-item"><img src="images/photo_04_pizza.jpg" alt="披薩成品" /><span>④ 美味披薩完成</span></div>
+        <div class="story-item"><img src="images/photo_05_group.jpg" alt="小組合照" /><span>⑤ 小組比 YA 合照</span></div>
+        <div class="story-item"><img src="images/photo_06_fireplace.jpg" alt="聖誕壁爐合照" /><span>⑥ 聖誕快樂大合照</span></div>
+      </div>
+    </div>
+
+    <!-- Step 1 -->
+    <div id="step1" class="card">
+      <div class="lesson-banner">🖥️ 第一節課｜認識介面與匯入</div>
+      <div class="step-grid">
+        <div>
+          <h2 class="step-title"><span class="step-num">1</span>打開 Canva 影片編輯器</h2>
+          <ol class="steps-list">
+            <li>打開瀏覽器登入 <strong>Canva</strong>。</li>
+            <li>點選 <strong>「建立設計」</strong> → 搜尋並點選 <strong>「影片 (1920 × 1080)」</strong>（橫式 16:9）。</li>
+            <li>認識畫面三大區域：
+              <ul>
+                <li><strong>左邊</strong>：素材工具列（上傳、文字、音訊都在這）</li>
+                <li><strong>中間</strong>：預覽大畫面</li>
+                <li><strong>下面</strong>：時間軸（排影片順序的地方）</li>
+              </ul>
+            </li>
+          </ol>
+          <div class="tip-box">☁️ <strong>小撇步</strong>：隨時看右上角有沒有「已儲存」雲朵圖示，代表電腦有幫你存檔喔！</div>
+        </div>
+        <div class="slide-img-wrap" onclick="openLightbox('images/canva_slide_04.png')">
+          <img src="images/canva_slide_04.png" alt="步驟 1：打開 Canva 影片編輯器圖解" />
+          <span class="zoom-hint">🔍 點圖片放大</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div id="step2" class="card">
+      <div class="lesson-banner">🖥️ 第一節課｜認識介面與匯入</div>
+      <div class="step-grid">
+        <div>
+          <h2 class="step-title"><span class="step-num">2</span>上傳我們的英語課素材</h2>
+          <ol class="steps-list">
+            <li>點畫面最左邊工具列的 <strong>「上傳」</strong>（雲朵向上箭頭圖示）。</li>
+            <li>點紫色按鈕 <strong>「上傳檔案」</strong>。</li>
+            <li>打開老師給的 <strong>「學生精選素材包」</strong>，挑選 <strong>6～10 個</strong> 你喜歡的照片與影片（建議有暖身、做披薩、大合照！）。</li>
+            <li>等待藍色進度條跑完，縮圖就會出現在左邊囉！</li>
+          </ol>
+        </div>
+        <div class="slide-img-wrap" onclick="openLightbox('images/canva_slide_05.png')">
+          <img src="images/canva_slide_05.png" alt="步驟 2：上傳英語課素材圖解" />
+          <span class="zoom-hint">🔍 點圖片放大</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div id="step3" class="card">
+      <div class="lesson-banner">🖥️ 第一節課｜認識介面與匯入</div>
+      <div class="step-grid">
+        <div>
+          <h2 class="step-title"><span class="step-num">3</span>排好故事順序（起承轉合）</h2>
+          <ol class="steps-list">
+            <li><strong>第 1 頁（封面）</strong>：從左邊挑一個喜歡的聖誕背景，打上標題 <code>Christmas Pizza Party!</code>。</li>
+            <li><strong>第 2 頁以後</strong>：點下面時間軸的 <strong>「+ 新增頁面」</strong>，把左邊的照片或影片<strong>拖曳</strong>進畫面裡（建議 6～8 頁）。</li>
+            <li><strong>調整順序</strong>：在下面時間軸直接按住卡片左右拖曳，照著「暖身 → 禮物 → 做披薩 → 合照」排好！</li>
+          </ol>
+        </div>
+        <div class="slide-img-wrap" onclick="openLightbox('images/canva_slide_06.png')">
+          <img src="images/canva_slide_06.png" alt="步驟 3：排好故事順序圖解" />
+          <span class="zoom-hint">🔍 點圖片放大</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div id="step4" class="card">
+      <div class="lesson-banner l2">✂️ 第二節課｜修剪、特效與完成</div>
+      <div class="step-grid">
+        <div>
+          <h2 class="step-title"><span class="step-num">4</span>把影片剪短、節奏變輕快</h2>
+          <ol class="steps-list">
+            <li>點一下下面時間軸上的影片頁面。</li>
+            <li>把滑鼠移到頁面框框的最左邊或最右邊，出現 <strong>「↔」雙箭頭</strong>。</li>
+            <li>按住滑鼠左鍵往內拉，把太長的影片剪短成 <strong>3～5 秒</strong>最精彩！</li>
+            <li>照片預設是 5 秒，也可以拉短成 <strong>2.5～3 秒</strong>，畫面節奏會更活潑。</li>
+          </ol>
+          <div class="tip-box">⏱️ <strong>黃金原則</strong>：寧願短而精彩，不要長到睡著！</div>
+        </div>
+        <div class="slide-img-wrap" onclick="openLightbox('images/canva_slide_07.png')">
+          <img src="images/canva_slide_07.png" alt="步驟 4：把影片剪短圖解" />
+          <span class="zoom-hint">🔍 點圖片放大</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div id="step5" class="card">
+      <div class="lesson-banner l2">✂️ 第二節課｜修剪、特效與完成</div>
+      <div class="step-grid">
+        <div>
+          <h2 class="step-num-wrap">
+            <h2 class="step-title"><span class="step-num">5</span>加上轉場與雙語字幕卡</h2>
+          </h2>
+          <ol class="steps-list">
+            <li><strong>加轉場</strong>：把滑鼠移到兩頁中間，點小圓圈 <strong>「+」→「新增轉場」</strong>（推薦：<strong>溶解</strong> 或 <strong>滑動</strong>）。</li>
+            <li><strong>加文字</strong>：點左邊 <strong>「文字」→「新增標題」</strong>，輸入簡短英文＋中文。</li>
+            <li><strong>不擋臉小技巧</strong>：把文字拖到畫面最下方，並點上方 <strong>「效果 → 背景」</strong>，字幕就會超清楚！</li>
+          </ol>
+        </div>
+        <div class="slide-img-wrap" onclick="openLightbox('images/canva_slide_08.png')">
+          <img src="images/canva_slide_08.png" alt="步驟 5：加上轉場與雙語字幕卡圖解" />
+          <span class="zoom-hint">🔍 點圖片放大</span>
+        </div>
+      </div>
+
+      <h3 style="margin: 18px 0 6px;">📋 懶人英文＋中文雙語字卡（點按鈕直接複製！）</h3>
+      <div class="caption-bank">
+        <div class="cap-card">
+          <div class="cap-text"><strong>Christmas Pizza Party!</strong><small>英語課聖誕披薩派對</small></div>
+          <button class="copy-btn" onclick="copyText(this, 'Christmas Pizza Party! 英語課聖誕披薩派對')">複製</button>
+        </div>
+        <div class="cap-card">
+          <div class="cap-text"><strong>I am grateful for...</strong><small>感恩時刻</small></div>
+          <button class="copy-btn" onclick="copyText(this, 'I am grateful for... 感恩時刻')">複製</button>
+        </div>
+        <div class="cap-card">
+          <div class="cap-text"><strong>A Letter from Santa!</strong><small>聖誕老人來信了</small></div>
+          <button class="copy-btn" onclick="copyText(this, 'A Letter from Santa! 聖誕老人來信了')">複製</button>
+        </div>
+        <div class="cap-card">
+          <div class="cap-text"><strong>Let's Make Pizza!</strong><small>一起動手做披薩</small></div>
+          <button class="copy-btn" onclick="copyText(this, 'Let\'s Make Pizza! 一起動手做披薩')">複製</button>
+        </div>
+        <div class="cap-card">
+          <div class="cap-text"><strong>Merry Christmas!</strong><small>聖誕快樂！</small></div>
+          <button class="copy-btn" onclick="copyText(this, 'Merry Christmas! 聖誕快樂！')">複製</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 6 -->
+    <div id="step6" class="card">
+      <div class="lesson-banner l2">✂️ 第二節課｜修剪、特效與完成</div>
+      <div class="step-grid">
+        <div>
+          <h2 class="step-title"><span class="step-num">6</span>配樂與匯出 MP4 交作業</h2>
+          <ol class="steps-list">
+            <li>點左邊 <strong>「音訊」</strong>（音符圖示），搜尋 <code>Christmas</code>。</li>
+            <li>挑一首喜歡的聖誕音樂，拖曳到時間軸最下面。</li>
+            <li>點一下音樂條 → 按上方 <strong>「音量」</strong>，調小到 <strong>20%～30%</strong>（不要蓋過同學歡呼聲！）。</li>
+            <li>點右上角 <strong>「分享」→「下載」→ 檔案類型選「MP4 影片」→ 按下載</strong>！</li>
+          </ol>
+        </div>
+        <div class="slide-img-wrap" onclick="openLightbox('images/canva_slide_09.png')">
+          <img src="images/canva_slide_09.png" alt="步驟 6：配樂與匯出 MP4 圖解" />
+          <span class="zoom-hint">🔍 點圖片放大</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Checklist -->
+    <div id="checklist" class="card">
+      <div class="step-grid">
+        <div>
+          <h2 class="step-title"><span class="step-num">✅</span>交作業前，自我檢查表</h2>
+          <p>每完成一項就點一下打勾，看看自己是不是 100% 達標！（進度會自動記住喔）</p>
+          <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+          <div class="check-list" id="checkList">
+            <label class="check-item"><input type="checkbox" data-id="c1"> <span><strong>1. 畫面比例</strong>：我是用橫式 16:9 影片製作的。</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c2"> <span><strong>2. 影片長度</strong>：總長度在 30 秒 ～ 90 秒之間。</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c3"> <span><strong>3. 故事完整</strong>：有「開頭標題頁」、「做披薩過程」、「結尾合照」。</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c4"> <span><strong>4. 雙語字卡</strong>：至少有 2 頁加上英文＋中文說明，且沒有擋住同學的臉。</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c5"> <span><strong>5. 轉場與音樂</strong>：有加上轉場效果，也有加上背景音樂。</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c6"> <span><strong>6. 成功匯出</strong>：我已經下載成 <code>.mp4</code> 檔案並交給老師了！</span></label>
+          </div>
+          <div id="celebrateBox" class="celebrate">🎉 太棒了！6 項任務全部完成，你已經是一位 Canva 影片小導演囉！</div>
+        </div>
+        <div class="slide-img-wrap" onclick="openLightbox('images/canva_slide_10.png')">
+          <img src="images/canva_slide_10.png" alt="完成檢核表圖解" />
+          <span class="zoom-hint">🔍 點圖片放大</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ==================== 教師教案 ==================== -->
+  <section id="panel-teacher" class="panel">
+    <div class="card">
+      <button class="print-btn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
+      <h2 class="step-title"><span class="step-num">📘</span>一、課程基本資料</h2>
+      <ul>
+        <li><strong>單元主題</strong>：用 Canva 剪輯「Christmas Pizza Party」英語課活動影片</li>
+        <li><strong>適用對象</strong>：國小中高年級學生（Canva 零基礎）</li>
+        <li><strong>上課環境</strong>：電腦教室桌機或 Chromebook（使用瀏覽器開啟 Canva 網頁版）</li>
+        <li><strong>課程總時間</strong>：兩節課，共 80 分鐘（每節 40 分鐘）</li>
+        <li><strong>教學目標</strong>：
+          <ol>
+            <li>能將精選的照片與影片素材上傳至 Canva 16:9 影片專案。</li>
+            <li>能依故事順序（開場 → 暖身 → 聖誕老人來信 → 做披薩 → 合照結尾）排列時間軸。</li>
+            <li>能使用「修剪長短」功能將影片剪成 3～5 秒的精華片段。</li>
+            <li>能加上「轉場效果」、簡單的「英文＋中文雙語字卡」與「聖誕背景音樂」。</li>
+            <li>能匯出並下載 MP4 影片檔完成繳交。</li>
+          </ol>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 class="step-title"><span class="step-num">🎒</span>二、課前準備（老師端）</h2>
+      <ol class="steps-list">
+        <li><strong>素材分發</strong>：將整理好的 <strong><code>學生精選素材包/</code></strong>（共 16 個精選照片與影片，已依時間順序編好 <code>01</code>～<code>16</code>）上傳至班級 Google Classroom、共用雲端資料夾，或預先複製到學生電腦桌面。</li>
+        <li><strong>示範成品</strong>：準備好 <strong><code>成品示範_Christmas_Pizza_16x9.mp4</code></strong>，第一節課開場投影播放。</li>
+        <li><strong>教學簡報與本網頁</strong>：投影本網頁（學生操作指南分頁），或將本網址貼到班級公告讓學生邊看邊做。</li>
+        <li><strong>帳號確認</strong>：確認學生皆已登入學校／班級 Canva 帳號（建議使用 Canva 教育版）。</li>
+      </ol>
+      <div class="tip-box">💡 <strong>為什麼不給全部 106 個原始檔？</strong> 國小生在 100 多個檔案中挑選容易迷失方向且上傳耗時；先提供 16 個「已依順序命名」的精選素材，能讓學生把時間專注在「剪輯與編排」上。</div>
+    </div>
+
+    <div class="card">
+      <h2 class="step-title"><span class="step-num">⏰</span>三、教學流程與時間分配表</h2>
+      <h3>第一節課（40 分鐘）：認識介面、上傳素材與排出故事順序</h3>
+      <table>
+        <thead>
+          <tr><th style="width:14%">時間</th><th style="width:20%">教學步驟</th><th style="width:42%">教師引導與活動內容</th><th style="width:24%">學生任務與檢核</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>00–05 分</strong></td><td>動機引起與成品賞析</td><td>1. 投影播放示範影片。<br>2. 帶學生數出影片四段落：暖身 → 聖誕老人來信 → 做披薩 → 大合照。</td><td>說出影片的四個主要段落。</td></tr>
+          <tr><td><strong>05–12 分</strong></td><td>認識 Canva 影片編輯器</td><td>1. 點選「建立設計」→「影片 (1920 × 1080)」。<br>2. 介紹三大區：左邊工具列、中間預覽畫面、下面時間軸。<br>3. 提醒「雲朵打勾＝已自動儲存」。</td><td>成功開啟空白 16:9 影片專案。</td></tr>
+          <tr><td><strong>12–22 分</strong></td><td>上傳精選素材包</td><td>1. 點左側「上傳」→「上傳檔案」。<br>2. 選取精選素材包（建議先挑 6～8 個喜歡的檔案上傳即可）。<br>3. 提醒等待藍色進度條跑完。</td><td>左側「上傳」區出現照片與影片縮圖。</td></tr>
+          <tr><td><strong>22–37 分</strong></td><td>排出故事順序</td><td>1. 第 1 頁加上標題 <code>Christmas Pizza Party!</code>。<br>2. 點「+ 新增頁面」拉入素材。<br>3. 示範拖曳下方時間軸調整順序（01→16）。</td><td>完成 6～8 頁草稿，順序合理。</td></tr>
+          <tr><td><strong>37–40 分</strong></td><td>第一節課收尾</td><td>請學生按時間軸「播放 ▶」預覽一次，確認右上角已存檔。</td><td>確認專案已存檔。</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:24px;">第二節課（40 分鐘）：修剪節奏、雙語字卡、配樂與匯出</h3>
+      <table>
+        <thead>
+          <tr><th style="width:14%">時間</th><th style="width:20%">教學步驟</th><th style="width:42%">教師引導與活動內容</th><th style="width:24%">學生任務與檢核</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>00–05 分</strong></td><td>回顧與本節目標</td><td>複習上節課進度，說明本節四大魔法：<strong>剪短、轉場、加字、配樂</strong>。</td><td>開啟上節課的 Canva 專案。</td></tr>
+          <tr><td><strong>05–15 分</strong></td><td>任務四：剪短影片與照片</td><td>1. 示範拖曳時間軸邊緣 <code>↔</code> 雙箭頭。<br>2. 建議長度：影片 <strong>3～5 秒</strong>、照片 <strong>2.5～3 秒</strong>。</td><td>總片長控制在 30～90 秒內。</td></tr>
+          <tr><td><strong>15–25 分</strong></td><td>任務五：轉場與雙語字卡</td><td>1. 點兩頁中間 <code>+</code> →「新增轉場」（推薦溶解／滑動）。<br>2. 至少在 2～3 頁加上英文＋中文雙語字卡並開啟「效果 → 背景」。</td><td>至少加上 2 個轉場與 2 組雙語字卡。</td></tr>
+          <tr><td><strong>25–33 分</strong></td><td>任務六：背景音樂與調音量</td><td>1. 左側「音訊」搜尋 <code>Christmas</code> 拖到時間軸最下方。<br>2. 音量調至 <strong>20%～30%</strong>，避免蓋過教室歡呼聲。</td><td>有溫馨聖誕配樂且音量適中。</td></tr>
+          <tr><td><strong>33–40 分</strong></td><td>匯出 MP4 與自評交作業</td><td>1. 對照《自我檢查表》逐項勾選。<br>2.「分享」→「下載」→「MP4 影片」。<br>3. 挑選 1～2 位同學作品大螢幕播放鼓勵！</td><td>成功下載 MP4 並繳交作業。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2 class="step-title"><span class="step-num">🛠️</span>四、課堂常見問題排解（Troubleshooting）</h2>
+      <ul>
+        <li><strong>Q1：影片上傳跑很久怎麼辦？</strong><br>請學生一次選 4～5 個檔案上傳，或優先選用圖片檔（<code>.jpg</code>）搭配 2～3 段最精華的影片（如 <code>02</code>、<code>06</code>、<code>10</code>、<code>16</code>）。</li>
+        <li><strong>Q2：學生不小心把時間軸上的素材刪掉了？</strong><br>教學生按下鍵盤 <span class="kbd">Ctrl</span> + <span class="kbd">Z</span>（或點上方「復原 ↶」箭頭）即可救回！</li>
+        <li><strong>Q3：字卡擋住同學的臉怎麼辦？</strong><br>引導學生把文字拖曳到畫面上方或下方邊緣，字體大小調成 36～48 即可。</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  🎄 Christmas Pizza Party｜Canva 英語課影片剪輯教學網頁（圖片與教學架構由 Canva 協助生成）
+</footer>
+
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="放大預覽" />
+</div>
+
+<script>
+  function switchTab(name, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function openLightbox(src) {
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+
+  function copyText(btn, text) {
+    navigator.clipboard.writeText(text).then(() => {
+      const old = btn.textContent;
+      btn.textContent = '已複製 ✓';
+      setTimeout(() => btn.textContent = old, 1400);
+    });
+  }
+
+  // Interactive checklist with localStorage
+  const boxes = document.querySelectorAll('#checkList input[type="checkbox"]');
+  const STORAGE_KEY = 'canva_pizza_checklist_v1';
+
+  function updateChecklist() {
+    const state = {};
+    let done = 0;
+    boxes.forEach(cb => {
+      state[cb.dataset.id] = cb.checked;
+      cb.closest('.check-item').classList.toggle('checked', cb.checked);
+      if (cb.checked) done++;
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const pct = Math.round((done / boxes.length) * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('celebrateBox').style.display = done === boxes.length ? 'block' : 'none';
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    boxes.forEach(cb => { if (saved[cb.dataset.id]) cb.checked = true; });
+  } catch (e) {}
+  boxes.forEach(cb => cb.addEventListener('change', updateChecklist));
+  updateChecklist();
+</script>
+</body>
+</html>
